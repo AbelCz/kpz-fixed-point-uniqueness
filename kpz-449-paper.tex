@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.81in,bottom=.85in]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonuniqueness under the published KPZ fixed-point axioms},
+            pdfauthor={Ábel Czupor}}
+\setlength{\parskip}{0.22em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newcommand{\UC}{\mathrm{UC}}
+\newcommand{\R}{\mathbf R}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\law}{\stackrel{\rm law}{=}}
+\title{\Large\bfseries Nonuniqueness under the published\\ KPZ fixed-point axioms}
+\author{Ábel Czupor}
+\date{\small Private research note \quad\textbullet\quad Top 500 problem \#449 \quad\textbullet\quad 28 November 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+The literal characterization in Matetski--Quastel--Remenik, Remark~4.12, is false. A family of Hopf--Lax semigroups satisfies the published locality estimate, \(1{:}2{:}3\) covariance, skew time reversibility, and spatial translation covariance. Two members have distinct one-point laws from the same initial profile. A Lean development verifies admissibility and separation without assuming any property of the KPZ fixed point. Stochastic examples also satisfy the named axioms. The stronger 2026 characterization includes additional normalizations.
+\end{abstract}
+\fontsize{10.95}{12.2}\selectfont
+
+\section{The source statement}
+
+The Top 500 explorer lists this question as \#449 and points to Remark~4.12 of the MQR preprint~\cite{tracker,mqrpre}. The journal version~\cite[pp.~158--159]{mqr} specifies locality~(4.11) and items (i), (iii), and (iv) of Theorem~4.5. Nontrivial means nonzero. We work on the state space from MQR~\S3.1, consisting of upper semicontinuous \(f:\R\to[-\infty,\infty)\) that are finite somewhere and satisfy \(f(y)\le A+B|y|\) for some real \(A\) and \(B\ge0\). Let \(H_t f(x)\) be the field with initial profile \(H_0 f=f\).
+
+\paragraph{Scaling and translation.} For \(\alpha>0\), put \(D_\alpha f(y)=\alpha^{-1}f(\alpha^2y)\), and for \(u\in\R\) put \(\tau_u f(y)=f(y-u)\). The identities in law are
+\[
+ \alpha H_{t/\alpha^3}(D_\alpha f)(x/\alpha^2)\law H_t f(x),
+ \qquad H_t(\tau_u f)(x+u)\law H_t f(x).
+\]
+Our constructions satisfy these jointly over observation times and sites.
+
+\paragraph{Skew time reversibility.} For every \(t>0\) and \(f,g\in\UC\),
+\[
+ \PP\big(H_tg(x)\le-f(x)\ \ \forall x\in\R\big)
+ =
+ \PP\big(H_tf(x)\le-g(x)\ \ \forall x\in\R\big).
+\]
+The continuum-statistics formula in MQR Proposition~4.4 confirms the full-profile comparison. The all-\(x\) quantifier is explicit in Quastel's ICM article~\cite[Property (6)]{quastel}.
+
+\paragraph{Locality.} Let \(x_1,\dots,x_m\) be finitely many sites, \(a_1,\dots,a_m\) fixed real thresholds, and \(\delta>0\). If \(f=g\) on the union of \((x_i-\delta,x_i+\delta)\) over all \(i\), then
+\begin{equation}\label{eq:local}
+ \left|\PP(H_tf(x_i)\le a_i,\ \forall i)
+       -\PP(H_tg(x_i)\le a_i,\ \forall i)\right| = o(t)
+ \quad (t\downarrow 0).
+\end{equation}
+The journal wording requires agreement near each listed site. Section~\ref{sec:versions} treats the alternate possible reading of the preprint wording.
+
+\section{Distinct admissible laws}
+
+\begin{theorem}\label{thm:counter}
+For every \(\kappa>0\), the deterministic evolution \(Q^\kappa_0 f=f\) and
+\begin{equation}\label{eq:hopf}
+ Q^\kappa_t f(x)=\sup_{y\in\R}\left\{f(y)-\frac{\kappa}{t}(x-y)^2\right\},
+ \qquad t>0,
+\end{equation}
+is a nonzero time-homogeneous Markov evolution on \(\UC\) satisfying all four published conditions. Its profiles are finite and continuous for \(t>0\). The laws for \(\kappa=1\) and \(\kappa=2\) differ at one site and time from the same initial profile. Consequently no law is the unique admissible law.
+\end{theorem}
+
+\begin{proof}
+Fix \(t>0\), put \(k=\kappa/t\), and take an affine upper bound \(A+B|y|\) for \(f\). By \(|y|\le |x|+|x-y|\) and completing the square, each score in~\eqref{eq:hopf} is at most \(A+B|x|+B^2/(4k)\). A site where \(f\) is finite gives a finite lower bound. The function \(Q^\kappa_t f(x)+kx^2\) is the supremum of the affine functions \(f(y)+2kxy-ky^2\) over finite input values. It is finite and convex everywhere, hence continuous and locally Lipschitz.
+
+The initial trace holds in the local hypograph topology. If \(t_j\downarrow0\) and \(x_j\to x\), the scores from \(|y-x|\ge\varepsilon\) tend uniformly to \(-\infty\). Here \(|y-x_j|\ge\varepsilon/2\) for large \(j\), \(|x_j|\) is bounded, and the negative quadratic dominates the affine bound. The other scores are bounded above by \(\sup_{|y-x|<\varepsilon}f(y)\). Letting \(\varepsilon\downarrow0\) bounds the limsup by \(f(x)\), including when \(f(x)=-\infty\). The recovery sequence follows from \(Q^\kappa_t f(x)\ge f(x)\) and the common linear upper bound for \(t\) in a bounded interval. These are the local convergence tests in MQR~\cite[\S3.1]{mqr}.
+
+For \(s,t>0\) and \(z_*=(ty+sx)/(s+t)\), completing the square gives
+\[
+ \frac{\kappa}{s}(z-y)^2+\frac{\kappa}{t}(x-z)^2
+ =
+ \frac{\kappa}{s+t}(x-y)^2+
+ \left(\frac{\kappa}{s}+\frac{\kappa}{t}\right)(z-z_*)^2.
+\]
+Taking the infimum over \(z\) and the supremum over finite input values gives \(Q^\kappa_{s+t}=Q^\kappa_t Q^\kappa_s\). For measurability, the test \(Q^\kappa_t f(x)>a\) is equivalent to the input hypograph meeting the open set \(\{(y,r):r>a+k(x-y)^2\}\) at a finite height. These tests are Borel for local hypograph convergence. At positive time the continuous output lies in the compact-open topology, whose Borel structure is generated by rational evaluations. The state map is measurable and is the identity at zero. For fixed \(f\), the positive-time field is jointly continuous: on compact sets of \((t,x)\) away from \(t=0\), the affine upper bound and a fixed finite input value confine the supremum to a common compact set of \(y\). On this set the costs share a modulus of continuity. The Dirac transitions of these maps give a time-homogeneous Markov evolution.
+
+The changes of variable \(y=z/\alpha^2\) for scaling and \(y=z+u\) for translations prove the two identities pathwise. The global skew event becomes
+\begin{align*}
+ Q^\kappa_tg\le-f
+ &\quad\Longleftrightarrow\quad f(x)+g(y)\le k(x-y)^2
+       \quad\text{for every }x,y\in\R\\
+ &\quad\Longleftrightarrow\quad Q^\kappa_tf\le-g .
+\end{align*}
+A pair involving a value \(-\infty\) imposes no constraint. Interchanging \(x\) and \(y\) gives the second equivalence. The inviscid formula in MQR~(1.3) is \eqref{eq:hopf} with \(\kappa=1/(4\lambda)\). The parenthetical in Remark~4.12 about failure of item (iii) thus conflicts with the printed global barrier identity.
+
+For locality, take a common bound \(A+B|y|\) for \(f,g\), and take \(C\ge0\) with \(C\ge A+B|x_i|-a_i\) for every \(i\). For either input \(h\) and \(r=|y-x_i|\ge\delta\),
+\[
+ h(y)-\frac{\kappa r^2}{t}-a_i
+ \le C+Br-\frac{\kappa r^2}{t}
+ \le r^2\!\left(\frac{C}{\delta^2}+\frac{B}{\delta}-\frac{\kappa}{t}\right).
+\]
+For sufficiently small \(t>0\) the last expression is nonpositive, so the remote scores cannot violate any threshold. The other scores agree for both inputs. The two finite joint tests coincide for all sufficiently small \(t\), even if all near-site input values are \(-\infty\).
+
+Finally, let \(\ell(y)=y\). Completing the square gives
+\(\displaystyle Q^\kappa_1\ell(0)=\sup_y(y-\kappa y^2)=1/(4\kappa)\).
+These positive values certify nonzero evolutions. The event that the value at \((1,0)\) is at most \(1/6\) has probability zero for \(\kappa=1\) and one for \(\kappa=2\). Any path law in which that observation is measurable separates the two. No law can equal both.
+\end{proof}
+
+The barrier events are measurable in the usual profile interpretation. For fixed \(f\), a violation of the barrier \(-f\) occurs exactly when the output hypograph hits at least one compact set
+\[
+ \{(x,r): |x|,|r|\le n,\ \ r+f(x)\ge 1/m\},\qquad n,m\ge1.
+\]
+Upper semicontinuity gives closedness of each such set. A closed hypograph hits a compact set exactly when it hits every open \(1/j\)-neighborhood of that set. Thus compact hits are Borel, as are single-site cuts by countably many singleton hits above their thresholds. The proof applies both to the usual field observations and to the sigma field generated by the explicit cuts in Lean.
+
+\section{Stochastic examples and the preprint quantifier}\label{sec:versions}
+
+For \(\sigma>0\), consider a standard real Brownian motion \(B\) and \(\phi(r)=\operatorname{sgn}(r)|r|^{3/2}\). Set
+\[
+ U^\sigma_t f(x)=\phi^{-1}\big(\phi(f(x))+\sigma B_t\big)
+\]
+at finite values, and preserve \(-\infty\). The vertical map for displacement \(b\) is continuous, increasing, and moves finite heights by at most \(2^{1/3}|b|^{2/3}\), by subadditivity of the exponent \(2/3\) on a half-line and concavity across opposite signs. It preserves \(\UC\), is measurable through its continuous coordinate change on hypographs, and gives the initial trace. Displacements add, so independent stationary Brownian increments give a time-homogeneous Markov evolution. Brownian scaling gives \(\alpha^{3/2}B_{t/\alpha^3}\law B_t\) jointly in \(t\) and yields the named covariance by homogeneity of \(\phi\). Translation and locality follow from dependence on \(f(x)\) alone. Where both inputs are finite the skew event at a site is equivalent to \(\phi(f(x))+\phi(g(x))+\sigma B_t\le0\). Where either value is \(-\infty\), both inequalities hold. From flat input, the event \(U^\sigma_1 0(0)\le1\) has probability \(\Phi(1/\sigma)\) for the standard normal CDF \(\Phi\). Distinct \(\sigma\) therefore give distinct stochastic laws. This supplementary proof is separate from the Lean development for Theorem~\ref{thm:counter}.
+
+The arXiv v3 PDF says \emph{for one of the \(i\)} after its locality formula, where the journal version says \emph{for each \(i\)}~\cite{mqrpre,mqr}. If the former means a single neighborhood suffices, KPZ itself violates locality. Choose narrow wedges \(d_0,d_1\) based at 0 and 1, respectively, with height zero at their base and \(-\infty\) elsewhere. Use sites \(2,0\), radius \(1/2\), and thresholds \(0,-1\). The wedges agree near 2. MQR~(4.14), scaling and spatial stationarity give \(K_t d_u(x)\law t^{1/3}X-(x-u)^2/t\), with \(X\) a finite GUE Tracy--Widom variable. Under \(d_0\) the test at 0 tends to probability zero. Under \(d_1\) both heights tend to \(-\infty\) in probability, so the joint test tends to probability one. The CDF difference tends to one. The union-of-neighborhoods reading gives the journal condition addressed by Theorem~\ref{thm:counter}.
+
+\section{Normalization and scope}
+
+MQR lists Brownian increment stationarity as Theorem~4.5(ii), reflection as (v), and affine invariance as (vi). Remark~4.12 cites (i), (iii), and (iv) alongside~\eqref{eq:local}. The parabola coefficient in MQR~(4.18) is 1. In Theorem~\ref{thm:counter}, the \(\kappa=1\) flow matches that coefficient. Completing the square gives
+\[
+ Q^\kappa_t(f+a+p\,\cdot)(x)
+ =
+ Q^\kappa_t f\Big(x+\frac{pt}{2\kappa}\Big)+a+px+\frac{p^2t}{4\kappa}.
+\]
+Brownian increment stationarity fails for the Hopf--Lax flows. Their positive-time slices are locally Lipschitz, so spatial increments divided by the square root of the separation converge almost surely to zero. A Brownian profile with diffusion coefficient 2 has nondegenerate scaled increments.
+
+Quastel's ICM 2026 characterization includes six properties, among them Brownian increment stationarity with diffusion coefficient 2, reflection, and affine invariance with a fixed Galilean coefficient. It also proposes a Markov property across space-like paths~\cite[\S3.2]{quastel}. To see the role of normalization, the coordinate-transformed KPZ field
+\[
+ H_t f(x)=a\,K_{bt}\big(a^{-1}f(\,\cdot\,/d)\big)(dx),\qquad a,b,d>0,
+\]
+has diffusion coefficient \(2a^2d\) and Galilean coefficient \(b/(ad^2)\), with the latter normalized to 1 in the ICM formula. Fixing both forces \(d=a^{-2}\) and \(b=a^{-3}\), giving the original KPZ scaling identity. The ICM characterization and strong universality, which concerns convergence from microscopic models, are separate from the 2021 statement proved false here.
+
+The Hopf--Lax evolution is classical and already appears in MQR. Quastel also discusses it as a source of non-KPZ scaling limits~\cite[\S6, item 4]{quastel}. The contribution here is the joint verification of the named axioms on the full MQR state space. A bounded literature search through 28 November 2026 identified no earlier publication explicitly assembling this refutation. Priority remains unverified. The tracker showed no full result when inspected on 26 November. The directed-landscape characterization of Dauvergne and Zhang starts from prescribed KPZ fixed-point marginals and addresses a different question~\cite{dz}.
+
+\section{Formal verification}
+
+The companion Lean source defines \texttt{UC} from \texttt{WithBot} \(\R\), upper semicontinuity, an affine growth bound and a finite value somewhere. It constructs the Hopf--Lax field by the real supremum of the finite scores. It proves the semigroup, state-space and field identities, and constructs Dirac measures on the sigma field generated by the height and barrier events. A finite-index joint event and the right-hand neighborhood filter express \eqref{eq:local} as a little-oh assertion.
+
+The unconditional Lean theorem is \texttt{KPZ449.published\_remark\_4\_12\_disproved}. Its general version applies to any path sigma field with the separating cut measurable. The proof rules out even an arbitrary proposed law because it would have to agree with both explicit Dirac laws. The source contains \texttt{\#print axioms} for admissibility, separation, and both final statements. The pinned build and audit instructions are in the companion source archive.
+
+\paragraph{Acknowledgments.} Codex assisted with deriving and checking the counterexamples, drafting the manuscript, and writing and testing the Lean formalization.
+
+\begin{thebibliography}{9}
+\bibitem{tracker} Top 500 math problems. \emph{Uniqueness of the KPZ Fixed Point Among Scaling-Covariant Local Fields}, \#449. \href{https://top500.konsti.xyz/\#problem-449}{Tracker entry}.
+\bibitem{mqr} K. Matetski, J. Quastel, and D. Remenik. \emph{The KPZ fixed point}. Acta Math. 227 (2021), 115--203. \href{https://doi.org/10.4310/ACTA.2021.v227.n1.a3}{doi:10.4310/ACTA.2021.v227.n1.a3}.
+\bibitem{mqrpre} K. Matetski, J. Quastel, and D. Remenik. \emph{The KPZ fixed point}, arXiv version 3 (2020). \href{https://arxiv.org/pdf/1701.00018v3}{arXiv:1701.00018v3}.
+\bibitem{quastel} J. Quastel. \emph{The KPZ Fixed Point}. Proc. ICM 2026, Vol. 2, 272--301. \href{https://doi.org/10.1137/25M1805643}{doi:10.1137/25M1805643}.
+\bibitem{dz} D. Dauvergne and L. Zhang. \emph{Characterization of the directed landscape from the KPZ fixed point}. \href{https://arxiv.org/abs/2412.13032}{arXiv:2412.13032}.
+\end{thebibliography}
+\end{document}

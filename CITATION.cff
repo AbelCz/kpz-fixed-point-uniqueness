@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the manuscript and link to the reproducible source."
+title: "KPZ fixed-point uniqueness: two Lean-checked counterexamples"
+authors:
+  - family-names: Czupor
+    given-names: Ábel
+date-released: 2026-11-28
+repository-code: https://github.com/AbelCz/kpz-fixed-point-uniqueness

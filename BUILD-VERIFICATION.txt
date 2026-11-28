@@ -1,0 +1,12 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+ℹ [1986/1987] Built KPZ449
+info: ././././KPZ449.lean:600:0: 'KPZ449.flow_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././KPZ449.lean:601:0: 'KPZ449.distinct_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././KPZ449.lean:602:0: 'KPZ449.published_remark_4_12_nonunique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././KPZ449.lean:603:0: 'KPZ449.published_remark_4_12_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+'KPZ449.flow_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPZ449.distinct_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPZ449.published_remark_4_12_nonunique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KPZ449.published_remark_4_12_disproved' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: four declarations rechecked at trust level zero with only standard axioms.
