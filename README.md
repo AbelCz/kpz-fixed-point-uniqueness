@@ -6,6 +6,8 @@ The uniqueness assertion in [Remark 4.12 of Matetski–Quastel–Remenik (2021)]
 
 This result concerns the **original 2021 statement as written**. It does not address [the stronger normalized 2026 formulation](https://doi.org/10.1137/25M1805643) or KPZ universality. Independent specialist review and priority confirmation are pending.
 
+[Is It Solved problem page](https://isitsolved.com/open/IIS-O-1373) · [Submitted disproof for review](https://isitsolved.com/claims/1908)
+
 ## Read and verify
 
 - [Paper (PDF)](kpz-449-paper.pdf)
